@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 
+import javax.swing.BorderFactory;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
@@ -41,7 +42,6 @@ public class MyTable extends JTable {
         styleCells();
         styleHeader();
         setData(rData);
-
     }
 
     private void styleCells() {
@@ -70,12 +70,38 @@ public class MyTable extends JTable {
         model.addRow(row);
     }
 
+    public boolean removeSelectedRow() {
+        int selectedRow = getSelectedRow();
+        if (selectedRow < 0) {
+            return false;
+        }
+        model.removeRow(selectedRow);
+        return true;
+    }
+
+    public double getAverage() {
+        int rowCount = getRowCount();
+        if (rowCount == 0) {
+            return 0.0;
+        }
+
+        double sum = 0.0;
+        for (int i = 0; i < rowCount; i++) {
+            Object value = getValueAt(i, 1);
+            if (value instanceof Number) {
+                sum += ((Number) value).doubleValue();
+            } else if (value != null) {
+                sum += Double.parseDouble(value.toString().trim());
+            }
+        }
+        return sum / rowCount;
+    }
+
     public JScrollPane inScrollPane() {
         JScrollPane scrollPane = new JScrollPane(this);
         Color border = theme.buttonBorderColor();
-        scrollPane.setBorder(javax.swing.BorderFactory.createLineBorder(border));
+        scrollPane.setBorder(BorderFactory.createLineBorder(border));
         scrollPane.getViewport().setBackground(theme.primaryBase());
         return scrollPane;
     }
-
 }
